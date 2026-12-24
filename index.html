@@ -5,7 +5,7 @@
 <title>Which tune is ours?</title>
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Which tune is ours?">
-<meta property="og:description" content="40 tunes for our game: bright, dark and ice. Listen and vote.">
+<meta property="og:description" content="Round two: 40 new tunes that grew out of the three we liked. Listen and vote.">
 <meta property="og:image" content="https://abysmallstudios.github.io/which-tune/preview.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
@@ -20,12 +20,20 @@ button{cursor:pointer;border:0}
 main{max-width:1240px;margin:auto;padding:0 16px}
 h1{font:400 clamp(44px,9vw,68px)/1 "Jacquard 24",Georgia,serif;margin:18px 0 8px;color:#ffd9a3}
 .intro{max-width:62ch;margin:0 0 22px}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.tunes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
 article{background:var(--card);border-radius:12px;padding:14px;display:flex;flex-direction:column}
-h2{font-size:20px;line-height:1.2;margin:0}
+h2{font-size:24px;line-height:1.2;margin:0}
+h3{font-size:20px;line-height:1.2;margin:0}
+a{color:#ffd9a3}
+.family{margin:38px 0 14px}
+.family h2{color:#ffd9a3;font-size:28px}
+.family p{margin:4px 0 12px;max-width:62ch}
+.first{display:flex;flex-wrap:wrap;gap:8px}
+.first button{min-height:44px;padding:8px 16px;border-radius:9px;background:none;box-shadow:inset 0 0 0 2px var(--sun);font-weight:700}
+.first button.on{background:var(--sun);color:#2a1204}
 article p{margin:2px 0 12px;color:var(--soft);font-size:16px;flex:1}
 .top{display:flex;gap:8px;align-items:flex-start}
-.top h2{flex:1;padding-top:9px}
+.top h3{flex:1;padding-top:9px}
 .play{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .play button{min-height:52px;border-radius:9px;font-weight:700}
 .bright{background:var(--sun);color:#2a1204}
@@ -55,12 +63,13 @@ textarea{width:100%;min-height:76px;border:0;border-radius:9px;padding:10px 12px
 <div class="hero" role="img" aria-label="The farmer stands on a cliff: the farm at sunset on the right, the purple Abyss full of creatures on the left"></div>
 <main>
 <h1>Which tune is ours?</h1>
-<p class="intro">Our game needs one theme tune that plays everywhere. Each of these 40 has three versions: bright, dark like the first tunnels, and sharp like the ice caves. Listen for the melody: the instruments can still change.</p>
+<p class="intro">We liked 2, 27 and 35, so here are 40 new tunes that grew out of them. Each one keeps something you know and does something else with it, in three versions: bright, dark like the tunnels and sharp like the ice caves. Listen for the melody: the instruments can still change.</p>
+<p class="intro"><a href="first-forty.html">The first 40 are still here</a>.</p>
 <div id="list"></div>
 <section class="send">
 <h2>Send your votes</h2>
 <p id="count">No votes yet. Tap a heart or a cross next to a tune.</p>
-<label for="note">Anything to add? For example "12, but slower".</label>
+<label for="note">Anything to add? For example "52, but slower".</label>
 <textarea id="note"></textarea>
 <div class="go"><a id="wa" href="https://wa.me/" target="_blank" rel="noopener">Open in WhatsApp</a><button id="copy" type="button">Copy as text</button></div>
 </section>
@@ -70,56 +79,63 @@ textarea{width:100%;min-height:76px;border:0;border-radius:9px;padding:10px 12px
 <script>
 {
 const TUNES = [
-  [1, "Barn Dance", "A skipping folk dance: dum-da dum-da DUM DUM"],
-  [2, "Pocket Full of Seeds", "A sneaky, off-the-beat groove: da DUM da da-da dum"],
-  [3, "The Crooked Lantern", "A rocking jig like a nursery rhyme: DUM da DUM da, da-da-da dum"],
-  [4, "Sunup March", "Proud and open, a hero walking out of the gate: long, short, UP"],
-  [5, "Moonlit Hum", "A slow lullaby you hum while you water the plants"],
-  [6, "Rooster Reel", "A fast fiddle reel that never sits still"],
-  [7, "The Long Row", "A hard riff that keeps pushing, then opens up wide: the one for fighting"],
-  [8, "Goat on the Roof", "Silly and sneaky, on tiptoe, with holes to laugh in"],
-  [9, "The Ferryman", "A wide, rolling song with a little homesickness in it"],
-  [10, "Clap for the Rain", "Stomp and clap, call and answer: everyone in the barn can join in"],
-  [11, "Firefly Hop", "Bright, bouncy and modern: starts at the top and skips down"],
-  [12, "The Old Gate", "Four little notes that keep coming back over changing chords, relaxed and a bit wistful"],
-  [13, "Three Knocks", "Knock knock knock, and then a jump for joy"],
-  [14, "Cuckoo Clock", "A little falling call that keeps answering itself"],
-  [15, "Run, Potato, Run!", "A chase: galloping, out of breath, looking over your shoulder"],
-  [16, "Big Boots", "Slow, heavy steps with a grin: something large is coming"],
-  [17, "Paper Boat", "Rocks gently on the water, going nowhere in particular"],
-  [18, "Stubborn Mule", "Always a bit too late on purpose, hands in its pockets"],
-  [19, "Barn Owl Waltz", "A fast, round waltz in an empty barn at night"],
-  [20, "Lantern Parade", "A village parade with a band that is a little too proud"],
-  [21, "Jump the Ditch", "A big hop, again and again: the leap is the hook"],
-  [22, "The Sleeping Giant", "Slow and huge, like a mountain turning over in bed"],
-  [23, "Beetle Disco", "A tight little dance floor under a log"],
-  [24, "Grandma's Kettle", "A kitchen polka: small steps, warm stove"],
-  [25, "Far Away Fields", "An old, slow song over wide open land"],
-  [26, "Wasp in the Jar", "Quick and nervous, it buzzes round one note until it gets out"],
-  [27, "Duck Pond Pirates", "A shanty for very small sailors: heave, and ho"],
-  [28, "Seven League Socks", "Tumbles down the stairs and bounces right back up"],
-  [29, "Gate in the Wind", "A dusty tango: slow, quick, sharp turn"],
-  [30, "Snail Express", "Very slow, very serious about it, and right on time"],
-  [31, "Ghost in the Orchard", "Climbs one step too far: pretty, and not quite right"],
-  [32, "Hey, Hay!", "Two shouts and a grin: made to shout along"],
-  [33, "The Miller's Daughter", "Old and elegant, turning like a mill wheel"],
-  [34, "Little Brother", "Soft and a bit clumsy, holding your hand"],
-  [35, "Skeleton Key", "A cool, bony groove that sneaks in and picks the lock"],
-  [36, "Stars over the Silo", "A big singalong with your arms in the air"],
-  [37, "Round the Well", "A children's round, as if it had always been there"],
-  [38, "Frog Choir", "One deep croak, three high ones, all evening long"],
-  [39, "Last One Up the Ladder", "A race up the scale, and a slide back down"],
-  [40, "When the Lanterns Go Out", "A long goodbye that ends with its chin up"],
+  [41, "Pocket Full of Nails", "The same hook with its collar up: darker, and the end slips down in half steps"],
+  [42, "The Other Pocket", "The hook upside down: it starts high, dips, and climbs back up"],
+  [43, "Slow Pocket", "The hook at half speed: it turns out to be a love song"],
+  [44, "Hole in My Pocket", "Notes keep falling out of it, and the holes are the joke"],
+  [45, "Two Sneaks", "A round: the second burglar does everything the first one does, one bar later"],
+  [46, "Pocket Jig", "The hook on a rocking chair: swaying in threes"],
+  [47, "Pocket Rocket", "The hook with its boots on fire: a barn band racing itself to the end"],
+  [48, "Grandfather's Coat", "The hook sinks to the bottom of the band and grumbles there"],
+  [49, "Market Morning", "One stall shouts the hook, the next one shouts it back"],
+  [50, "Cat Burglar", "The hook in soft shoes, and a line that slides down the drainpipe"],
+  [51, "Bucket Brigade", "A work song: one voice calls the hook, the whole line stamps back"],
+  [52, "Last Seeds", "Only the first two notes of the hook are left, asking the same question at dusk"],
+  [53, "Duck Pond Mutiny", "The same crew after three weeks of rain: faster, louder, and they want the biscuits"],
+  [54, "Ducks in a Row", "The heave and ho in the sun: small ducks marching in good order"],
+  [55, "The Anchor", "Heave and ho, slowed down until it is about somebody who stayed ashore"],
+  [56, "Goose Step", "Heave and ho the wrong way round, by somebody with very large feet"],
+  [57, "Rum for the Drake", "The shanty after supper: it leans on every other note so it won't fall over"],
+  [58, "Storm over the Duck Pond", "Heave and ho as a storm: the bows won't stop and the top note keeps rising"],
+  [59, "Bathtub Admiral", "Heave and ho with medals on, very proud, in very shallow water"],
+  [60, "Fog on the Pond", "Heave, and far away something says ho"],
+  [61, "Bread Crumbs", "Heave and ho at duck height: peck, peck, peck, gulp"],
+  [62, "The Bosun's Bad Leg", "A limping shanty: heave, and ho, and then the wooden one"],
+  [63, "Stowaway Hen", "Somebody let a chicken loose below deck: a chase in threes"],
+  [64, "Lullaby for a Small Crew", "All hands asleep: heave, very softly, and ho"],
+  [65, "Master Key", "The riff has practised: the same lock, half the time, and a jump at the end to show off"],
+  [66, "Rusty Hinge", "The riff opens a very old door, slowly, so nobody wakes up"],
+  [67, "Tumbler Click", "The inside of the lock: little wheels in groups of three, three and two"],
+  [68, "Locksmith's Holiday", "The same riff on the first warm day of the year, whistling, tools at home"],
+  [69, "The Wrong Door", "Every phrase walks into a wrong note, looks round, and pretends it meant that"],
+  [70, "Bone Orchestra", "Midnight, everybody is up: the riff as a dance for people without skin"],
+  [71, "Candle Stub", "The riff alone at a kitchen table, very late, half asleep"],
+  [72, "Nine Locks", "He opens it click by click: one note, two notes, three, until the whole riff swings open"],
+  [73, "The Key Ring", "The riff with loose hips: it jingles when it walks"],
+  [74, "Grave Robber's Tango", "The riff with a rose between its teeth and a spade behind its back"],
+  [75, "Skeleton Crew", "The riff joins the pirates: a shanty for a crew that has been dead for ages and still enjoys it"],
+  [76, "Pocket Full of Keys", "Pocket Full of Seeds asks, Skeleton Key answers: two of your picks in one conversation"],
+  [77, "Pirates with Pockets", "The seed thief goes to sea: the hook calls, the crew shouts heave and ho"],
+  [78, "Three Thieves", "All three of your picks take a turn, and at the end they all want to be first through the window"],
+  [79, "The Smuggler's Round", "A back room, a bad piano and a blue note: whose turn is it to pay?"],
+  [80, "Home with Full Pockets", "Everybody made it out and nobody can sing: the big one for the end"],
 ];
-const KEY = 'which-tune-votes', $ = id => document.getElementById(id), audio = new Audio();
+const FIRST = { 2: 'Pocket Full of Seeds', 27: 'Duck Pond Pirates', 35: 'Skeleton Key' };
+const FAMILIES = [
+  [41, 52, 'From Pocket Full of Seeds', 'It goes da DUM da da-da dum. Here it is upside down, at half speed, in threes, and with holes in it.', [2]],
+  [53, 64, 'From Duck Pond Pirates', 'Heave, and ho: with a mutiny, medals, fog and a chicken.', [27]],
+  [65, 74, 'From Skeleton Key', 'Click-click, wait, sneak in: practised, rusty, on holiday, and through the wrong door.', [35]],
+  [75, 80, 'Where they meet', 'Two or three of our picks in one tune.', [2, 27, 35]],
+];
+const KEY = 'which-tune-votes-2', $ = id => document.getElementById(id), audio = new Audio();
 audio.loop = true;
 let state = { votes: {}, note: '' }, playing = '';
 
-const nameOf = id => id + '. ' + TUNES.find(t => String(t[0]) === String(id))[1];
+const nameOf = id => id + '. ' + (FIRST[id] || TUNES.find(t => String(t[0]) === String(id))[1]);
 const picked = kind => TUNES.filter(t => state.votes[t[0]] === kind).map(t => nameOf(t[0]));
 
 function message() {
-  const yes = picked('yes'), no = picked('no'), out = ['My votes for our theme tune'];
+  const yes = picked('yes'), no = picked('no'), out = ['My votes for our theme tune, round two'];
   if (yes.length) out.push('♥ ' + yes.join(', '));
   if (no.length) out.push('✗ ' + no.join(', '));
   if (state.note.trim()) out.push(state.note.trim());
@@ -149,9 +165,13 @@ function start() {
 }
 
 const KINDS = [['bright', 'Bright'], ['dark', 'Dark'], ['ice', 'Ice']];
-$('list').innerHTML = TUNES.map(([id, name, feel]) => `<article><div class="top"><h2>${id}. ${name}</h2>
+const file = (id, kind) => `audio/${String(id).padStart(2, '0')}_${kind}.mp3`;
+const card = ([id, name, feel]) => `<article><div class="top"><h3>${id}. ${name}</h3>
 <button type="button" class="vote" data-id="${id}" data-vote="yes" aria-label="I like ${name}">♥</button><button type="button" class="vote" data-id="${id}" data-vote="no" aria-label="${name} is not for us">✗</button></div><p>${feel}</p>
-<div class="play">${KINDS.map(([kind, word]) => `<button type="button" class="${kind}" data-id="${id}" data-src="audio/${String(id).padStart(2, '0')}_${kind}.mp3" aria-label="Play ${name}, ${kind}">${word}</button>`).join('')}</div></article>`).join('');
+<div class="play">${KINDS.map(([kind, word]) => `<button type="button" class="${kind}" data-id="${id}" data-word="${kind}" data-src="${file(id, kind)}" aria-label="Play ${name}, ${kind}">${word}</button>`).join('')}</div></article>`;
+$('list').innerHTML = FAMILIES.map(([from, to, title, text, first]) => `<section><div class="family"><h2>${title}</h2><p>${text}</p>
+<div class="first">${first.map(id => `<button type="button" data-id="${id}" data-word="the one we liked" data-src="${file(id, 'bright')}">Hear ${id} again</button>`).join('')}</div></div>
+<div class="tunes">${TUNES.filter(t => t[0] >= from && t[0] <= to).map(card).join('')}</div></section>`).join('');
 
 $('list').addEventListener('click', e => {
   const b = e.target.closest('button');
@@ -165,7 +185,7 @@ $('list').addEventListener('click', e => {
   if (playing === b.dataset.src) { audio.pause(); playing = ''; show(); return; }
   playing = b.dataset.src;
   audio.src = playing;
-  $('now').textContent = nameOf(b.dataset.id) + ', ' + b.textContent.toLowerCase();
+  $('now').textContent = nameOf(b.dataset.id) + ', ' + b.dataset.word;
   audio.play().catch(() => { if (audio.paused) $('now').textContent = 'Could not play it. Tap again.'; });
   show();
 });
